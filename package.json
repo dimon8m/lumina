@@ -1,32 +1,55 @@
 {
-    "name": "lumina-browser",
-    "private": true,
-    "version": "0.0.0",
-    "main": "dist-electron/main.js",
-    "scripts": {
-        "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && npm run electron:dev\"",
-        "build:electron": "tsc electron/main.ts electron/preload.ts --outDir dist-electron --module commonjs --target ES2022 --esModuleInterop --ignoreConfig",
-        "electron:dev": "npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
-        "build": "vite build && npm run build:electron"
+  "name": "lumina-browser",
+  "private": true,
+  "version": "0.0.0",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && npm run electron:dev\"",
+    "build:electron": "tsc electron/main.ts electron/preload.ts --outDir dist-electron --module commonjs --target ES2022 --esModuleInterop --skipLibCheck",
+    "electron:dev": "npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "build": "vite build && npm run build:electron",
+    "dist:win": "npm run build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.6.0",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.dimon8m.lumina",
+    "productName": "Lumina",
+    "directories": {
+      "output": "release"
     },
-    "dependencies": {
-        "lucide-react": "^0.460.0",
-        "react": "^19.0.0",
-        "react-dom": "^19.0.0"
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
-    "devDependencies": {
-        "@tailwindcss/vite": "^4.0.0",
-        "@types/node": "^22.0.0",
-        "@types/react": "^19.0.0",
-        "@types/react-dom": "^19.0.0",
-        "@vitejs/plugin-react": "^4.3.0",
-        "concurrently": "^9.1.0",
-        "cross-env": "^7.0.3",
-        "electron": "^33.0.0",
-        "electron-builder": "^26.18.0",
-        "tailwindcss": "^4.0.0",
-        "typescript": "~5.6.0",
-        "vite": "^6.0.0",
-        "wait-on": "^8.0.0"
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     }
+  }
 }
